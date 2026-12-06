@@ -137,13 +137,14 @@
       background: var(--primary-soft);
     }
 
-    .social-row { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+    .social-row { display: flex; justify-content: center; gap: 0.5rem; flex-wrap: wrap; }
     .social-btn {
-      width: 44px; height: 44px; display: flex; align-items: center; justify-content: center;
+      min-height: 44px; padding: 0.5rem 0.75rem; display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
       border-radius: 12px; background: #fff; border: 1px solid var(--border-subtle); 
-      color: var(--text-muted); transition: all 0.3s; text-decoration: none; font-size: 1.2rem;
+      color: var(--text-muted); transition: all 0.3s; text-decoration: none; font-size: 0.875rem; font-weight: 600; white-space: nowrap;
     }
-    .social-btn:hover {
+    .social-btn i { font-size: 1rem; }
+    .social-btn:hover, .social-btn:focus-visible {
       transform: translateY(-3px);
       border-color: var(--primary);
       color: var(--primary);
@@ -193,21 +194,6 @@
 
     .about-text { font-size: 1.1rem; color: var(--text-main); font-weight: 500; line-height: 1.8; }
     .about-text strong { color: var(--primary); font-weight: 800; }
-
-    /* --- FILTER UI --- */
-    .filters { width: 100%; display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
-    .filter-tabs { display: flex; gap: 4px; background: var(--bg-card); padding: 4px; border-radius: 12px; }
-    .filter-btn {
-      background: transparent; border: none; padding: 6px 14px;
-      font-size: 0.85rem; font-weight: 700; color: var(--text-muted);
-      cursor: pointer; transition: 0.2s; border-radius: 8px;
-    }
-    .filter-btn.active { background: #fff; color: var(--primary); box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
-    .conf-select {
-      background: #fff; border: 1px solid var(--border-subtle);
-      border-radius: 10px; padding: 8px 12px; font-weight: 700; color: var(--text-main);
-      outline: none; cursor: pointer; font-size: 0.85rem;
-    }
 
     /* --- COMMON CARDS --- */
     .pub-row, .proj-row {
@@ -349,23 +335,23 @@
 
       <div class="social-row">
         <!-- Social Icons -->
-        <a href="https://www.overleaf.com/read/sbdzfjnqprnp#fb1841" class="social-btn" target="_blank" rel="noopener" title="Curriculum Vitae">
-          <i class="far fa-file-lines"></i>
+        <a href="cv/cv.pdf" class="social-btn" target="_blank" rel="noopener" title="Curriculum Vitae">
+          <i class="far fa-file-lines" aria-hidden="true"></i> CV
         </a>
         <a href="https://scholar.google.com/citations?user=ly_l1HAAAAAJ&hl=ko&authuser=1" class="social-btn" target="_blank" rel="noopener" title="Google Scholar">
-          <i class="fas fa-graduation-cap"></i>
+          <i class="fas fa-graduation-cap" aria-hidden="true"></i> Google Scholar
         </a>
         <a href="https://www.linkedin.com/in/tuuktuc86/" class="social-btn" target="_blank" rel="noopener" title="LinkedIn">
-          <i class="fab fa-linkedin"></i>
+          <i class="fab fa-linkedin" aria-hidden="true"></i> LinkedIn
         </a>
         <a href="https://github.com/tuuktuc86" class="social-btn" target="_blank" rel="noopener" title="GitHub">
-          <i class="fab fa-github"></i>
+          <i class="fab fa-github" aria-hidden="true"></i> GitHub
         </a>
         <a href="mailto:tuuktuc86@kaist.ac.kr" class="social-btn" title="Email">
-          <i class="fas fa-envelope"></i>
+          <i class="fas fa-envelope" aria-hidden="true"></i> Email
         </a>
         <a href="https://blog.naver.com/tuuktuc86" class="social-btn" target="_blank" rel="noopener" title="Naver Blog">
-          <i class="fas fa-pen-nib"></i>
+          <i class="fas fa-pen-nib" aria-hidden="true"></i> Blog
         </a>
       </div>
     </header>
@@ -385,7 +371,7 @@
         <div class="section-title">About</div>
         <div class="about-text">
           <p>
-            I am a master’s student at <strong>KAIST</strong>. I am currently a member of the <strong>Autonomous Control for Stochastic Systems (ACCS) Lab </strong> advised by <strong>SooJean Han</strong>. My research interests are reinforcement learning, Imitation Learning and generative models.
+            I am a master’s student at <strong>KAIST</strong>. I am currently a member of the <strong>Autonomous Control for Stochastic Systems (ACCS) Lab </strong> advised by <strong>SooJean Han</strong>. My research interests are reinforcement learning, generative models, and robotics.
           </p>
         </div>
       </section>
@@ -394,21 +380,29 @@
       <section id="publications">
         <div class="section-header">
           <h2 class="section-title">Publications</h2>
-          <div class="filters">
-            <div class="filter-tabs" id="category-tabs">
-              <button class="filter-btn active" data-category="all">All</button>
-              <button class="filter-btn" data-category="workshop">Workshop</button>
-              <button class="filter-btn" data-category="preprint">Preprint</button>
-              <button class="filter-btn" data-category="domestic">Domestic</button>
-            </div>
-            <select id="conf-select" class="conf-select">
-              <option value="all">All Venues</option>
-            </select>
-          </div>
+          <p><small>* co-first author</small></p>
         </div>
 
         <div class="pub-container" id="pub-list">
-          <div class="pub-row" data-category="all domestic" data-conf="KSCI" data-year="2026">
+          <div class="pub-row">
+            <div class="pub-thumb">
+              <img src="https://arxiv.org/html/2611.33850v1/Figures/nearood_simplified.png" alt="RND novelty scores near and far from training data">
+            </div>
+            <div class="pub-data">
+              <div class="pub-title">Mitigating Overgeneralization in RND via Spectral Target Design</div>
+              <div class="pub-authors">Minseok Jeong<sup>*</sup>, <strong>Yechan Lee</strong><sup>*</sup>, Hyewon Choi, Jeongyong Yang, SooJean Han</div>
+              <div class="pub-meta">
+                <span class="badge-conf">NeurIPS 2026</span>
+                <span class="badge-year">2026</span>
+              </div>
+              <div class="pub-links">
+                <a href="https://arxiv.org/html/2611.33850v1" target="_blank" rel="noopener">PAPER</a>
+                <a href="https://github.com/tuuktuc86/RFF-RND" target="_blank" rel="noopener"><i class="fab fa-github"></i> GITHUB</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="pub-row">
             <div class="pub-thumb">
               <img src="figures\pipeline_rnd_DAgger.jpg" onerror="this.src='https://placehold.co/300x200/f1f5f9/7c3aed?text=Balanced+DAgger'">
             </div>
@@ -420,18 +414,19 @@
                 <span class="badge-year">2026</span>
               </div>
               <div class="pub-links">
+                <a href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE12582074" target="_blank" rel="noopener">PAPER</a>
                 <a href="https://github.com/tuuktuc86/PickAndPlace_Isaac" target="_blank" rel="noopener"><i class="fab fa-github"></i> GITHUB</a>
               </div>
             </div>
           </div>
           
-          <div class="pub-row" data-category="all workshop" data-conf="SPIGM Workshop ICML" data-year="2026">
+          <div class="pub-row">
             <div class="pub-thumb">
               <img src="figures\cfg_ec.jpg" onerror="this.src='https://placehold.co/300x200/f1f5f9/7c3aed?text=CFG-OEC'">
             </div>
             <div class="pub-data">
               <div class="pub-title">CFG-OEC: Classifier Free Guidance with Orthogonal Error Correction</div>
-              <div class="pub-authors">Nakkyu Yang<sup>*</sup>, <strong>Yechan Lee</strong><sup>*</sup>, SooJean Han <span style="font-size: 0.8rem; color: var(--text-muted);">(* Equal contribution)</span></div>
+              <div class="pub-authors">Nakkyu Yang<sup>*</sup>, <strong>Yechan Lee</strong><sup>*</sup>, SooJean Han</div>
               <div class="pub-meta">
                 <span class="badge-conf">SPIGM Workshop ICML 2026</span>
                 <span class="badge-year">2026</span>
@@ -685,8 +680,6 @@
 
     const navItems = document.querySelectorAll('.nav-item');
     const sections = document.querySelectorAll('section');
-    const filterBtns = document.querySelectorAll('.filter-btn');
-    const confSelect = document.getElementById('conf-select');
 
     window.addEventListener('scroll', () => {
       let current = "";
@@ -703,40 +696,6 @@
         }
       });
     });
-
-    function applyFilters() {
-      const pubRows = document.querySelectorAll('.pub-row');
-      const activeCat = document.querySelector('.filter-btn.active').dataset.category;
-      const selectedConf = confSelect.value;
-      pubRows.forEach(row => {
-        const categories = row.dataset.category.split(' ');
-        const catMatch = activeCat === 'all' || categories.includes(activeCat);
-        const confMatch = selectedConf === 'all' || row.dataset.conf === selectedConf;
-        row.style.display = (catMatch && confMatch) ? 'flex' : 'none';
-      });
-    }
-
-    function updateConfOptions() {
-      const pubRows = document.querySelectorAll('.pub-row');
-      const confs = new Set();
-      pubRows.forEach(row => { if (row.dataset.conf) confs.add(row.dataset.conf); });
-      confSelect.innerHTML = '<option value="all">All Venues</option>';
-      confs.forEach(c => {
-        const opt = document.createElement('option');
-        opt.value = c; opt.textContent = c; confSelect.appendChild(opt);
-      });
-    }
-
-    filterBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        filterBtns.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active'); applyFilters();
-      });
-    });
-    confSelect.addEventListener('change', applyFilters);
-
-    updateConfOptions();
-    applyFilters();
   </script>
 </body>
 
